@@ -13,3 +13,5 @@ Each door is one row in the CSV file, with these columns: door_id, date, time, c
 Colour: judged by eye and written as colour name such as red or blue.
 Weather: written as a word, such as sunny or rain.
 Kerb appeal: how nice the whole front of the house looks from the pavement, scored 1 to 3. 1 is bare or untidy, 2 is fine, 3 is really inviting.
+
+To run open pallete_sketch.pde in processing and press run.
