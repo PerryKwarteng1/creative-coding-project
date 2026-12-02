@@ -1,4 +1,4 @@
-// Front Door Colours - A Neighbourhood Palette
+// Front Door Colours: A Neighbourhood Palette
 
 Table table;
 ArrayList<Door> doors;
@@ -30,19 +30,39 @@ void setup() {
 void draw() {
   background(240);
 
-  // every door is displayed in order
+  Door hovered = null;
+
+  // ask every door to display itself in a grid, in the order collected
   for (int i = 0; i < doors.size(); i++) {
     float x = margin + (i % cols) * cell + cell / 2;
     float y = margin + (i / cols) * cell + cell;
-    doors.get(i).display(x, y);
+    Door d = doors.get(i);
+    d.display(x, y);
+    if (d.contains(mouseX, mouseY)) {
+      hovered = d;
+    }
+  }
+
+  // show the details of the door under the mouse
+  fill(60);
+  textSize(14);
+  textAlign(LEFT);
+  if (hovered != null) {
+    text(hovered.describe(), margin, height - 30);
+  } else {
+    text("Hover over a door for details", margin, height - 30);
   }
 }
+
+// ---------------------------------------------------------------
 
 class Door {
   int id;
   String date, time, weather, colourName;
   int kerbAppeal;
   color fillColour;
+
+  float x, y, w, h;
 
   Door(int id, String date, String time, String weather, String colourName, int kerbAppeal) {
     this.id = id;
@@ -78,15 +98,35 @@ class Door {
     if (n.equals("purple"))     return color(110, 60, 130);
     if (n.equals("brown"))      return color(105, 65, 40);
     if (n.equals("teal"))       return color(40, 130, 130);
-    return color(180);  // unknown name shows as light grey
+    return color(180);  
   }
 
-  // draws the door 
   void display(float px, float py) {
-    float w = doorWidth();
-    float h = w * 1.6;
+    w = doorWidth();
+    h = w * 1.6;
+    x = px - w / 2;
+    y = py - h;
+
     stroke(0, 40);
     fill(fillColour);
-    rect(px - w / 2, py - h, w, h, w / 2, w / 2, 0, 0);
+    rect(x, y, w, h, w / 2, w / 2, 0, 0);
+
+    // weather marker under the door
+    noStroke();
+    String wd = weather.trim().toLowerCase();
+    if (wd.equals("sunny"))       fill(240, 170, 40);
+    else if (wd.equals("cloudy")) fill(140);
+    else if (wd.equals("rain"))   fill(60, 140, 220);
+    else                          fill(200);
+    ellipse(px, py + 8, 8, 8);
+  }
+
+  boolean contains(float mx, float my) {
+    return mx > x && mx < x + w && my > y && my < y + h;
+  }
+
+  String describe() {
+    return "Door " + id + ": " + colourName + ", " + weather
+      + ", kerb appeal " + kerbAppeal + ", " + date + " " + time;
   }
 }

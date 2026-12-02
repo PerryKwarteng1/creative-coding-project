@@ -1,4 +1,4 @@
-door_id,date,time,weather,kerb appeal,colour
+door_id,date,time,weather,kerb_appeal,colour
 1,26.10.2026,15:12,rain,1,white
 2,26.10.2026,15:12,rain,2,white
 3,26.10.2026,15:12,rain,3,white
@@ -49,7 +49,7 @@ door_id,date,time,weather,kerb appeal,colour
 48,31.10.2026,10:43,sunny,3,white
 49,02.11.2026,15:06,cloudy,3,white
 50,02.11.2026,15:06,cloudy,3,brown
-51,02.11.2026,15:06,cloudy,2,whtie
+51,02.11.2026,15:06,cloudy,2,white
 52,08.11.2026,17:39,clear,3,blue
 53,08.11.2026,17:39:00,clear,3,white
 54,08.11.2026,17:39:00,clear,3,black
