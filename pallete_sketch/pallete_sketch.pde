@@ -183,7 +183,6 @@ class Door {
     this.fillColour = colourFromName(colourName);
   }
 
-  // returns a width based on kerb appeal (1 to 3)
   float doorWidth() {
     return 18 + kerbAppeal * 6;
   }
@@ -227,7 +226,6 @@ class Door {
     return mx > x - w / 2 && mx < x + w / 2 && my > y - h && my < y;
   }
 
-  // Draws the door
   void display(boolean hovered) {
     float w = doorWidth();
     float h = w * 1.6;
