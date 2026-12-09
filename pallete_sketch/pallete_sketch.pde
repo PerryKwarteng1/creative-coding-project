@@ -1,4 +1,4 @@
-// colour pallete
+// front doors colour pallete
 
 Table table;
 ArrayList<Door> doors;
