@@ -8,7 +8,7 @@ I will be creative a processing sketch that turns the front doors of my neighbou
 
 **Data**
 
-Each door is one row in the CSV file, with these columns: door_id, date, time, colourn and kerp appeal.
+Each door is one row in the CSV file, with these columns: door_id, date, time, colourn and kerb appeal.
 
 Colour: judged by eye and written as colour name such as red or blue.
 Weather: written as a word, such as sunny or rain.
